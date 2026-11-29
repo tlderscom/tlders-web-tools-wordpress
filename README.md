@@ -2,7 +2,7 @@
 
 Everyday web utilities for your visitors: what is my IP, IP address lookup, and an HTTP headers checker with the full redirect chain and a security-headers grade.
 
-**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress).
+**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.3.0 or newer**.
 **Requirements:** WordPress 6.5+, PHP 8.0+.
 
 ## Tools
@@ -23,6 +23,18 @@ URLs are fetched with WordPress's safe HTTP API, so visitors can't use the tool 
 | `[tlders_http_headers]` | HTTP headers, redirects and security grade |
 
 Also available as blocks with [TLDers Blocks](https://github.com/tlderscom/tlders-blocks-wordpress).
+
+## Free and Pro
+Everything above is free and complete. [TLDers Pro](https://tlders.com/) adds:
+- **Bulk checks:** paste up to 100 URLs in **TLDers → Web Tools** to see each final status, redirect hops, final URL and security grade, then export CSV.
+- **Monitoring:** a daily check of chosen URLs; an email or webhook alert when the final status, final URL, number of redirects or security grade changes.
+- **Extra tools:** `[tlders_ip_blocklist]` checks an IP against public DNS blocklists, `[tlders_tech_detect]` names the CMS, server, CDN and libraries a site uses, `[tlders_user_agent]` explains a user agent string.
+
+**Hooks** (version 0.2.0):
+- `tlders_ip_blocklist_html`, `tlders_tech_detect_html` and `tlders_user_agent_html` fill the Pro shortcodes, which output nothing without Pro.
+
+## Your data
+Settings are removed on uninstall only if you choose to delete data. See `uninstall.php`.
 
 ## Install
 Copy this folder to `wp-content/plugins/tlders-web-tools/` (the folder must be named `tlders-web-tools`), or zip it and upload it in **Plugins → Add New → Upload**. Then activate it.

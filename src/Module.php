@@ -1,6 +1,7 @@
 <?php
 namespace TLDers\WebTools;
 
+use TLDers\Core\Features;
 use TLDers\Core\Module as Base;
 use TLDers\Core\Plugin;
 use WP_REST_Request;
@@ -18,7 +19,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.1.0';
+		return '0.2.0';
 	}
 
 	public function description(): string {
@@ -26,11 +27,27 @@ final class Module extends Base {
 	}
 
 	public function shortcodes(): array {
-		return array( 'tlders_my_ip', 'tlders_ip_lookup', 'tlders_http_headers' );
+		return array( 'tlders_my_ip', 'tlders_ip_lookup', 'tlders_http_headers', 'tlders_ip_blocklist', 'tlders_tech_detect', 'tlders_user_agent' );
 	}
 
 	protected function menu_title(): string {
 		return __( 'Web Tools', 'tlders-web-tools' );
+	}
+
+	public function free_features(): array {
+		return array(
+			__( 'What is my IP, with browser and time zone', 'tlders-web-tools' ),
+			__( 'IP address lookup (registry data and reverse DNS)', 'tlders-web-tools' ),
+			__( 'HTTP headers with the full redirect chain and a security header grade', 'tlders-web-tools' ),
+		);
+	}
+
+	public function pro_features(): array {
+		return array(
+			'webtools.bulk' => array( 'label' => __( 'Bulk header and redirect checks', 'tlders-web-tools' ), 'description' => __( 'Check up to 100 URLs at once, with CSV export.', 'tlders-web-tools' ) ),
+			'webtools.monitor' => array( 'label' => __( 'Redirect and header monitoring', 'tlders-web-tools' ), 'description' => __( 'A daily check of chosen URLs, with an email or webhook alert when the redirect target, status or security grade changes.', 'tlders-web-tools' ) ),
+			'webtools.extra' => array( 'label' => __( 'Extra tools', 'tlders-web-tools' ), 'description' => __( 'IP blocklist check, website technology detector and user agent parser: [tlders_ip_blocklist] [tlders_tech_detect] [tlders_user_agent].', 'tlders-web-tools' ) ),
+		);
 	}
 
 	public function settings_fields(): array {
@@ -43,6 +60,10 @@ final class Module extends Base {
 		add_shortcode( 'tlders_my_ip', array( $this, 'shortcode_my_ip' ) );
 		add_shortcode( 'tlders_ip_lookup', array( $this, 'shortcode_ip' ) );
 		add_shortcode( 'tlders_http_headers', array( $this, 'shortcode_headers' ) );
+		// Extra tools: TLDers Pro features. Without Pro these shortcodes output nothing.
+		foreach ( array( 'tlders_ip_blocklist', 'tlders_tech_detect', 'tlders_user_agent' ) as $tag ) {
+			add_shortcode( $tag, static fn( $atts ) => (string) apply_filters( $tag . '_html', '', (array) $atts ) );
+		}
 	}
 
 	public function register_routes(): void {
@@ -81,5 +102,15 @@ final class Module extends Base {
 		$this->enqueue_assets();
 		$field = '<label class="screen-reader-text" for="tlders-wt-url">' . esc_html__( 'URL', 'tlders-web-tools' ) . '</label><input type="text" id="tlders-wt-url" name="url" placeholder="https://example.com" required spellcheck="false" inputmode="url">';
 		return $this->tool_markup( 'tlders-wt-headers', $field, __( 'Check headers', 'tlders-web-tools' ) );
+	}
+
+	protected function render_settings_extra(): void {
+		/** TLDers Pro adds its tools for this plugin here. */
+		do_action( 'tlders_webtools_settings_extra', $this );
+		foreach ( array_keys( $this->pro_features() ) as $id ) {
+			if ( ! Features::can_use( $id ) ) {
+				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+			}
+		}
 	}
 }
