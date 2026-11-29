@@ -1,0 +1,19 @@
+/* TLDers Web Tools. Uses --tlders-* variables from TLDers Core. */
+.tlders-wt-myip { text-align: center; padding: 1.25rem; border: 1px solid var(--tlders-border); border-radius: var(--tlders-radius); }
+.tlders-wt-myip p { margin: .2rem 0; }
+.tlders-wt-myip__label { color: var(--tlders-muted); font-size: .9em; }
+.tlders-wt-myip__ip { font-size: clamp(1.4rem, 5vw, 2.2rem); font-weight: 800; word-break: break-all; font-variant-numeric: tabular-nums; }
+.tlders-wt-myip__meta small { display: block; margin-top: .4rem; color: var(--tlders-muted); word-break: break-word; }
+.tlders-wt__h { font-size: 1.05rem; margin: 1.2rem 0 .5rem; display: flex; align-items: center; gap: .6rem; }
+.tlders-wt-chain { margin: 0; padding-left: 1.4rem; display: grid; gap: .35rem; }
+.tlders-wt-chain code { word-break: break-all; }
+.tlders-wt-chain small { color: var(--tlders-muted); }
+.tlders-wt-grade { display: inline-grid; place-items: center; width: 2.2rem; height: 2.2rem; border-radius: 50%; color: #fff; font-weight: 800; }
+.tlders-wt-grade.is-ok { background: var(--tlders-ok); }
+.tlders-wt-grade.is-warn { background: var(--tlders-warn); }
+.tlders-wt-grade.is-bad { background: var(--tlders-bad); }
+.tlders-wt-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: .3rem; }
+.tlders-wt-checks li.is-ok b { color: var(--tlders-ok); }
+.tlders-wt-checks li.is-missing b { color: var(--tlders-bad); }
+.tlders-wt-checks small { color: var(--tlders-muted); display: block; }
+.tlders-wt-leak { color: var(--tlders-warn); }
