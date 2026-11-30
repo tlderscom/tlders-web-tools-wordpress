@@ -3,7 +3,7 @@
  * Plugin Name:       TLDers Web Tools
  * Plugin URI:        https://tlders.com/
  * Description:       Web utilities: what is my IP, IP address lookup (RDAP + reverse DNS), HTTP headers with redirect chain and a security header grade. Shortcodes: [tlders_my_ip] [tlders_ip_lookup] [tlders_http_headers], plus [tlders_ip_blocklist] [tlders_tech_detect] [tlders_user_agent] with TLDers Pro
- * Version:           0.2.0
+ * Version:           0.2.1
  * Requires at least: 6.5
  * Requires PHP:      8.0
  * Requires Plugins:  tlders-core
