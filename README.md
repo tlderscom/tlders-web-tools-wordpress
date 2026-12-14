@@ -2,7 +2,7 @@
 
 Everyday web utilities for your visitors: what is my IP, IP address lookup, and an HTTP headers checker with the full redirect chain and a security-headers grade.
 
-**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.3.0 or newer**.
+**Requires:** [TLDers Core](https://github.com/tlderscom/tlders-core-wordpress) **0.4.0 or newer**.
 **Requirements:** WordPress 6.5+, PHP 8.0+.
 
 ## Tools

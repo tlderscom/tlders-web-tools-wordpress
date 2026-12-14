@@ -19,7 +19,7 @@ final class Module extends Base {
 	}
 
 	public function version(): string {
-		return '0.2.1';
+		return '0.2.2';
 	}
 
 	public function description(): string {
@@ -62,7 +62,7 @@ final class Module extends Base {
 		add_shortcode( 'tlders_http_headers', array( $this, 'shortcode_headers' ) );
 		// Extra tools: TLDers Pro features. Without Pro these shortcodes output nothing.
 		foreach ( array( 'tlders_ip_blocklist', 'tlders_tech_detect', 'tlders_user_agent' ) as $tag ) {
-			add_shortcode( $tag, static fn( $atts ) => (string) apply_filters( $tag . '_html', '', (array) $atts ) );
+			add_shortcode( $tag, static fn( $atts ) => self::kses( (string) apply_filters( $tag . '_html', '', (array) $atts ) ) );
 		}
 	}
 
@@ -89,19 +89,19 @@ final class Module extends Base {
 
 	public function shortcode_my_ip(): string {
 		$this->enqueue_assets();
-		return '<div class="tlders-tool tlders-wt-myip" aria-live="polite"><p class="tlders-wt-myip__label">' . esc_html__( 'Your public IP address', 'tlders-web-tools' ) . '</p><p class="tlders-wt-myip__ip">…</p><p class="tlders-wt-myip__meta"></p></div>';
+		return self::kses( '<div class="tlders-tool tlders-wt-myip" aria-live="polite"><p class="tlders-wt-myip__label">' . esc_html__( 'Your public IP address', 'tlders-web-tools' ) . '</p><p class="tlders-wt-myip__ip">…</p><p class="tlders-wt-myip__meta"></p></div>' );
 	}
 
 	public function shortcode_ip(): string {
 		$this->enqueue_assets();
 		$field = '<label class="screen-reader-text" for="tlders-wt-ip">' . esc_html__( 'IP address or domain', 'tlders-web-tools' ) . '</label><input type="text" id="tlders-wt-ip" name="ip" placeholder="8.8.8.8 or example.com" required spellcheck="false">';
-		return $this->tool_markup( 'tlders-wt-ip', $field, __( 'Look up', 'tlders-web-tools' ) );
+		return self::kses( $this->tool_markup( 'tlders-wt-ip', $field, __( 'Look up', 'tlders-web-tools' ) ) );
 	}
 
 	public function shortcode_headers(): string {
 		$this->enqueue_assets();
 		$field = '<label class="screen-reader-text" for="tlders-wt-url">' . esc_html__( 'URL', 'tlders-web-tools' ) . '</label><input type="text" id="tlders-wt-url" name="url" placeholder="https://example.com" required spellcheck="false" inputmode="url">';
-		return $this->tool_markup( 'tlders-wt-headers', $field, __( 'Check headers', 'tlders-web-tools' ) );
+		return self::kses( $this->tool_markup( 'tlders-wt-headers', $field, __( 'Check headers', 'tlders-web-tools' ) ) );
 	}
 
 	protected function render_settings_extra(): void {
@@ -109,7 +109,7 @@ final class Module extends Base {
 		do_action( 'tlders_webtools_settings_extra', $this );
 		foreach ( array_keys( $this->pro_features() ) as $id ) {
 			if ( ! Features::can_use( $id ) ) {
-				echo Features::locked( $id ); // phpcs:ignore WordPress.Security.EscapeOutput -- escaped in locked().
+				echo wp_kses( Features::locked( $id ), \TLDers\Core\Module::allowed_html() );
 			}
 		}
 	}
